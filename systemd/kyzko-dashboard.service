@@ -1,0 +1,36 @@
+[Unit]
+Description=KYZKO home server dashboard
+After=network.target
+
+[Service]
+Type=simple
+User=kyz8ka
+Group=kyz8ka
+WorkingDirectory=/home/kyz8ka/pro/kyzo-dashboard
+ExecStart=/usr/bin/env python3 -m server
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+KillMode=control-group
+Environment=PYTHONUNBUFFERED=1
+Environment=KYZO_COLLECT_INTERVAL=15
+EnvironmentFile=-/etc/kyzko-dashboard.env
+Environment=PATH=/home/kyz8ka/pro/kyzo-dashboard/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+StandardOutput=journal
+StandardError=journal
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CPUQuota=100%
+MemoryHigh=512M
+MemoryMax=768M
+TasksMax=96
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

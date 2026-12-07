@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#242424">
+  <title>KYZKO — Панель сервера</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <button class="brand-mark" id="sidebarToggle" aria-label="Свернуть или раскрыть меню" title="Свернуть или раскрыть меню"><img src="kyzo.jpg" alt=""></button>
+        <span class="brand-name">KYZKO</span>
+      </div>
+      <nav class="nav-list" aria-label="Основная навигация">
+        <button class="nav-item active" data-page="overview" title="Обзор"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Обзор</span></button>
+        <button class="nav-item" data-page="server" title="Сервер"><svg viewBox="0 0 24 24"><path d="M4 4h16v6H4zM4 14h16v6H4zM7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg><span>Сервер</span></button>
+        <button class="nav-item" data-page="network" title="Сеть"><svg viewBox="0 0 24 24"><path d="M4 5h6v5H4zM14 14h6v5h-6zM10 7h5v9h-5M4 16h6"/></svg><span>Сеть</span></button>
+        <button class="nav-item" data-page="storage" title="Диски"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M7 8h10M7 12h10M7 16h2"/></svg><span>Диски</span></button>
+        <button class="nav-item" data-page="deploy" title="Проекты"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4M5 19h14"/></svg><span>Проекты</span></button>
+        <button class="nav-item" data-page="applications" title="Приложения"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Приложения</span></button>
+        <button class="nav-item" data-page="services" title="Службы"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 5 12 3-6h4"/></svg><span>Службы</span></button>
+        <button class="nav-item" data-page="chat" title="Обмен"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/><path d="M8 9h8M8 13h5"/></svg><span>Обмен</span></button>
+        <button class="nav-item" data-page="admin" id="adminNav" title="Администрирование" hidden><svg viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7l-8-4Z"/><path d="M9 12h6M12 9v6"/></svg><span>Админка</span></button>
+        <button class="nav-item" data-page="settings" title="Настройки"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 4v4M15 10v4M10 16v4"/></svg><span>Настройки</span></button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <button class="avatar" id="profileButton" aria-label="Профиль"><img src="kyzo.jpg" alt="KYZKO"></button>
+        <div class="topbar-title">
+          <span id="pageEyebrow">СИСТЕМА</span>
+          <h1 id="pageTitle">Обзор</h1>
+        </div>
+      </header>
+      <div class="page-scroll">
+        <div id="pageContent"></div>
+      </div>
+    </main>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="auth-screen" id="authScreen" hidden>
+    <form class="auth-panel" id="authForm">
+      <img class="auth-avatar" src="kyzo.jpg" alt="KYZKO">
+      <p class="auth-kicker">KYZKO · ЛИЧНЫЙ СЕРВЕР</p>
+      <h1>Вход в панель</h1>
+      <label>Имя пользователя<input id="authUser" name="username" autocomplete="username" required></label>
+      <label>Пароль<input id="authPass" name="password" type="password" autocomplete="current-password" required></label>
+      <p class="auth-error" id="authError" role="alert"></p>
+      <button class="primary-button" type="submit">Войти</button>
+    </form>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

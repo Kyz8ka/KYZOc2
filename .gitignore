@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+server/kyzo.db
+server/kyzo.db-*
+server/shared-files/
+server/workspaces/
+server/profiles/
+server/tunnel-policies/
+server/data.json
+server/projects.json
+.env
+*.env
+*.log

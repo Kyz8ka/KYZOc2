@@ -1,0 +1,7 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+psutil>=5.9
+# FastAPI 0.165.x вызывает opentelemetry._logs.get_logger(positional args).
+# В opentelemetry-api >= 1.46 эти аргументы стали только keyword-only, что
+# ломает старт на любой платформе. Пин до <1.46 чинит это везде.
+opentelemetry-api>=1.44.0,<1.46.0
